@@ -1,0 +1,19 @@
+# FARO · integridad · compromiso de una señal en publicación diferida
+#
+# La señal se publicó en modo diferido: mientras la operación vive, su instrumento, su
+# dirección y sus niveles no son públicos. Lo que se publica aquí es su HUELLA: el SHA-256
+# de su payload canónico faro-sello-v2, que lleva, además de los campos de siempre, un
+# nonce aleatorio de 32 bytes para que nadie pueda adivinarla probando. Este archivo no
+# lleva el payload, ni un nivel, ni el instrumento.
+#
+# Cuando la señal llegue a un estado terminal se revela entera, nonce incluido: entonces
+# cualquiera puede pedir su fila a la API pública, construir su payload faro-sello-v2
+# (getfaro.org/verificar) y comprobar que su sha256 es esta huella. La prueba de tiempo de
+# este archivo (su .ots) dice desde cuándo existía; este texto no afirma ninguna hora.
+# La cadena diaria ancla después esta misma huella, en el archivo del día.
+faro-compromiso-v1
+id=3b8fe29a-500e-4f45-bd54-301b46eb10c0
+publicada=2026-12-01T14:45:51.225+00:00
+sello=faro-sello-v2
+huella=a2b83cde45d29627a99ea6b4d7caa3306bc8db50633d96155990121b269ca3eb
+comprometida · se revela en estado terminal
