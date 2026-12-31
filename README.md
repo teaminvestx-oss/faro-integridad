@@ -2,13 +2,6 @@
 
 Este repositorio existe para que **no tengas que fiarte de FARO**.
 
-> **FARO cerró el 7 de enero de 2027.** Desde ese día ya no existen getfaro.org ni su
-> lectura pública de señales (la API). Este repositorio se queda publicado y basta para
-> comprobarlo todo: cada señal anclada se comprueba con `sha256sum` sobre los archivos de
-> aquí, y cada fecha con su `.ots`. Lo que dependía de la web o de la API está marcado
-> **⛔ desde el cierre** y tiene al lado lo que lo sustituye. Lo que pasó al cerrar, con sus
-> cifras, está en la [nota de integridad n.º 2](notas/nota-integridad-2.txt).
-
 Cada día publicamos aquí la huella criptográfica (SHA-256) de cada señal sellada, y un
 *digest* que las encadena con el del día anterior. Si alguien —nosotros incluidos—
 cambiara el precio de entrada, el stop o el objetivo de una señal publicada hace tres
@@ -18,10 +11,9 @@ Puedes comprobarlo tú, con `sha256sum` y sin pedirnos nada. (De una señal en p
 diferida, en cuanto se revela: mientras vive, sus datos no son públicos. Ver «Señales en
 publicación diferida».)
 
-- **La web**: getfaro.org ⛔ desde el cierre
-- **Cómo verificar**: getfaro.org/verificar ⛔ desde el cierre. Lo que hace falta está en este README.
-- **Las reglas con las que se calculaba todo**: getfaro.org/metodologia ⛔ desde el cierre
-- **Contacto**: hola@getfaro.org
+- **La web**: <https://getfaro.org>
+- **Cómo verificar, con la explicación larga**: <https://getfaro.org/verificar>
+- **Las reglas con las que se calcula todo**: <https://getfaro.org/metodologia>
 
 ---
 
@@ -96,9 +88,7 @@ Lo que te vas a encontrar, y conviene saber leer:
 
 ## Verificar una señal · ejemplo completo
 
-Coge cualquier señal de `integridad/indice.txt`: cada línea da su id, su huella y el archivo
-del día. (Hasta el cierre, la ficha de la señal en getfaro.org también mostraba su huella.)
-Vamos con una real:
+Coge cualquier señal de getfaro.org. Su ficha muestra su huella. Vamos con una real:
 
 **1 · Busca la huella en el archivo del día.**
 
@@ -238,25 +228,19 @@ estas: `faro-cadena-v1` no cambia.
 la devuelve entera, nonce incluido. Construye su payload `faro-sello-v2` (las reglas de abajo,
 con la línea `nonce=` al final): su `sha256` tiene que ser la huella de su compromiso.
 `node tools/sellar.mjs --check` lo hace por ti; si lo revelado no diera lo comprometido, lo
-imprime como `INCIDENCIA`. **⛔ Desde el cierre** no hay API de la que pedir la señal revelada:
-los payloads de las 14 diferidas que solo tenían aquí su compromiso están en el anexo B de la
-[nota n.º 2](notas/nota-integridad-2.txt), y se comprueban igual, con `sha256sum`. Para
-ejecutarlo con una diferida, tu copia del registro tiene que estar al día (`git pull`): la huella de una diferida viva sale de su compromiso, que está en
+imprime como `INCIDENCIA`. Para ejecutarlo con una diferida, tu copia del registro tiene que
+estar al día (`git pull`): la huella de una diferida viva sale de su compromiso, que está en
 ella.
 
 ---
 
 ## Las reglas del formato, por si quieres reconstruirlo desde cero
 
-**⛔ Desde el cierre** esta lectura ya no existe: el payload de cada señal anclada está en su
-archivo del día (o, de las 14 diferidas que solo tenían su compromiso, en el anexo B de la
-[nota n.º 2](notas/nota-integridad-2.txt)), y estas reglas siguen sirviendo para entenderlo.
-Hasta el 7 de enero de 2027, los datos de cada señal en abierto eran públicos y los podías
-pedir tú; los de una en publicación diferida, en cuanto se revelaba. Se pedían a
-`signals_publico`, la lectura pública de las señales —la misma que usaba el generador—: de una
-señal publicada en abierto devolvía la fila tal cual, con los mismos literales que se hashean;
-de una diferida viva, lo que no era público salía vacío (el nonce también), y de una revelada,
-la fila entera.
+Los datos de cada señal en abierto son públicos y los puedes pedir tú; los de una en
+publicación diferida, en cuanto se revela. Se piden a `signals_publico`, la
+lectura pública de las señales —la misma que usa el generador—: de una señal publicada en
+abierto devuelve la fila tal cual, con los mismos literales que se hashean; de una diferida
+viva, lo que no es público sale vacío (el nonce también), y de una revelada, la fila entera.
 
 ```bash
 curl -s "https://zttwhjkfmhiaztpvhbbn.supabase.co/rest/v1/signals_publico?id=eq.<ID>&select=*" \
@@ -284,19 +268,6 @@ no. Por eso la regla es **copiar los caracteres**, no reimprimir el número. Nue
 generador lleva un escáner que preserva el literal en vez de un `JSON.parse`.
 
 ### La auditoría completa, en un comando
-
-**Desde el cierre**, sin red y sin Node. Recalcula la huella de cada bloque de cada archivo
-del día y de las notas, y la compara con la que lleva debajo (en el cierre: 318 bloques):
-
-```bash
-git clone https://github.com/teaminvestx-oss/faro-integridad
-cd faro-integridad
-sh tools/comprobar-bloques.sh
-# bloques que cuadran: 318 · que no: 0
-```
-
-Lo que viene a continuación es como se hacía **hasta el cierre**, contra la API pública.
-**⛔ Desde el cierre** `--check` no puede funcionar, porque la API ya no existe.
 
 El generador **está en este mismo repositorio** (`tools/sellar.mjs` + `js/sello.js`), y lo
 que ejecutas tú no usa ninguna credencial: lee la misma API pública que acabas de usar tú y
@@ -420,8 +391,8 @@ pregunta incómoda a un sistema que parezca más sólido de lo que es.
 
 ---
 
-*Se generó automáticamente cada mañana (UTC), hasta el cierre de FARO, por [`tools/sellar.mjs`](tools/sellar.mjs),
+*Generado automáticamente cada mañana (UTC) por [`tools/sellar.mjs`](tools/sellar.mjs),
 que vive en este mismo repositorio; los compromisos, por el mismo programa desde
 [`.github/workflows/compromiso.yml`](.github/workflows/compromiso.yml), cuando cada señal
-diferida quedaba sellada. El proceso completo y sus límites estaban en getfaro.org/metodologia
-(⛔ desde el cierre). Licencia MIT.*
+diferida queda sellada. El proceso completo y sus límites, en
+[getfaro.org/metodologia](https://getfaro.org/metodologia). Licencia MIT.*
