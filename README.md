@@ -2,7 +2,7 @@
 
 Este repositorio existe para que **no tengas que fiarte de FARO**.
 
-> **FARO cerró el 7 de enero de 2027.** Desde ese día ya no existen getfaro.org ni su
+> **FARO cerró el 2 de enero de 2027.** Desde ese día ya no existen la web de FARO ni su
 > lectura pública de señales (la API). Este repositorio se queda publicado y basta para
 > comprobarlo todo: cada señal anclada se comprueba con `sha256sum` sobre los archivos de
 > aquí, y cada fecha con su `.ots`. Lo que dependía de la web o de la API está marcado
@@ -21,7 +21,8 @@ publicación diferida».)
 - **La web**: getfaro.org ⛔ desde el cierre
 - **Cómo verificar**: getfaro.org/verificar ⛔ desde el cierre. Lo que hace falta está en este README.
 - **Las reglas con las que se calculaba todo**: getfaro.org/metodologia ⛔ desde el cierre
-- **Contacto**: hola@getfaro.org
+- **Contacto**: teaminvestx@gmail.com. Mientras el dominio siga activo, también hola@getfaro.org;
+  getfaro.org no se renueva, así que cuando caduque esa dirección dejará de funcionar.
 
 ---
 
@@ -251,7 +252,7 @@ ella.
 **⛔ Desde el cierre** esta lectura ya no existe: el payload de cada señal anclada está en su
 archivo del día (o, de las 14 diferidas que solo tenían su compromiso, en el anexo B de la
 [nota n.º 2](notas/nota-integridad-2.txt)), y estas reglas siguen sirviendo para entenderlo.
-Hasta el 7 de enero de 2027, los datos de cada señal en abierto eran públicos y los podías
+Hasta el 2 de enero de 2027, los datos de cada señal en abierto eran públicos y los podías
 pedir tú; los de una en publicación diferida, en cuanto se revelaba. Se pedían a
 `signals_publico`, la lectura pública de las señales —la misma que usaba el generador—: de una
 señal publicada en abierto devolvía la fila tal cual, con los mismos literales que se hashean;
