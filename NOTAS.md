@@ -13,6 +13,25 @@ recalcula**: si algo salió mal, se cuenta, y el dato se queda donde está.
 
 ---
 
+## Nota de integridad n.º 2 · Cierre
+
+**v1.0 · 31 de diciembre de 2026** · texto completo en [`notas/nota-integridad-2.txt`](notas/nota-integridad-2.txt)
+
+FARO cierra el 7 de enero de 2027. La nota cuenta lo que queda en este registro y lo que no:
+
+- FARO publicó **318 señales** como reales, y **311** constan aquí;
+- las **9 señales sin resolver por cierre de FARO**;
+- las **7 señales de junio de 2026** de investx, la cuenta del fundador, que nunca se anclaron. Su anexo A las ancla ahora, con la fecha de esta nota y sin fecha retroactiva;
+- los **cuatro grupos con prueba más débil**, que no se solapan;
+- **cómo comprobar una huella sin la web de FARO**. El anexo B lleva los payloads de las 14 diferidas que solo tenían aquí su compromiso.
+
+Como las demás, no corrige ni retira ninguna señal.
+
+sha256 del texto: `a6a0f4e825c621f2dd030a89e4b2a048349f9670235a03b4334a4d2c50dd3a05`
+Prueba de tiempo: [`notas/nota-integridad-2.txt.ots`](notas/nota-integridad-2.txt.ots), pendiente hasta que Bitcoin la confirme.
+
+---
+
 ## Nota de integridad n.º 1
 
 **v1.0 · 1 de septiembre de 2026**

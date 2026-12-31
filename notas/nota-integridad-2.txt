@@ -1,0 +1,569 @@
+FARO · Nota de integridad n.º 2 · Cierre
+31 de diciembre de 2026
+
+Esta nota no se edita. Si hubiera que añadir algo, se añadirá un addendum
+fechado a continuación, nunca modificando lo de arriba.
+
+────────────────────────────────────────────────────────────────────────────
+
+1 · EL CIERRE
+
+FARO cierra el 7 de enero de 2027. Desde el 28 de diciembre de 2026 no admite
+señales, emisores ni solicitudes nuevas, y ese día dejó de consultar precios.
+Los historiales se pueden consultar en getfaro.org hasta el 6 de enero de 2027
+incluido. Este repositorio se queda publicado, y para comprobar una señal
+basta con él (apartado 5).
+
+
+2 · CUÁNTAS SEÑALES HAY Y CUÁNTAS CONSTAN EN ESTE REGISTRO
+
+FARO publicó 318 señales como reales. 311 constan en este registro, en el
+archivo del día que indica integridad/indice.txt. Las 7 que no constan están
+en el apartado 4.
+
+Entre esas 318 hay dos casos que conviene separar:
+
+- 4 se anularon dentro de los 5 minutos que da la ventana de corrección. Siguen
+  públicas, marcadas como anuladas, y constan en este registro. La web no las
+  contaba como publicadas, así que en ella suman 314. Una es de investx, la
+  cuenta del fundador: f4eca27a-ce75-4d6e-b529-868fac5530b9, anulada el 29
+  de septiembre de 2026 con el motivo «prueba». Las 4 se publicaron desde la
+  aplicación. Ninguna es de un agente ni llegó por TradingView o Telegram.
+
+- 1 es una señal de prueba: d37231fb-2015-4d02-a9da-6da8c5b9cfcc, del 27 de
+  agosto de 2026, explicada en la nota n.º 1. Se publicó marcada como real, así
+  que consta en este registro y no se ha retirado.
+
+Las 11 señales marcadas como demostración no se anclan.
+
+Además, 15 señales se corrigieron dentro de esos 5 minutos, con 17
+correcciones en total. Ninguna es de investx. Todas se hicieron desde la
+aplicación, y ninguna es de un agente ni llegó por TradingView o Telegram. Este
+registro ancla la versión corregida, y la original no consta en él.
+
+No ha habido ninguna supresión de cuenta: nadie ha pedido nunca borrar la
+suya. Las 311 señales ancladas seguían públicas el 31 de diciembre de 2026, así
+que ninguna se ha borrado después de anclarse. Lo que se borre antes de anclarse
+no deja rastro aquí (README, limitación 3).
+
+De las 311, cuatro grupos tienen una prueba más débil, y cada archivo diario
+lo dice. Los grupos no se solapan: ninguna señal está en dos. Suman 111
+señales distintas, y las otras 200 no tienen ninguna de estas salvedades.
+
+- 75 entraron en el bloque inicial, integridad/2026-08-12.txt, que incorporó
+  de una vez el 13 de agosto de 2026 todo lo publicado hasta el 12. En ese
+  momento:
+  · 37 ya estaban cerradas;
+  · 1 se cerró ese mismo día;
+  · 37 seguían abiertas o pendientes.
+  De las 75, este registro solo prueba que no han cambiado desde el 13 de
+  agosto de 2026, no desde que se publicaron. Su prueba en Bitcoin es algo
+  posterior: ese archivo se selló el 14 de agosto, al activarse
+  OpenTimestamps.
+
+- 4 señales pendientes de entrar se anclaron antes de tiempo, entre el 12 y el
+  25 de agosto de 2026, con la entrada vacía. Al activarse se rellenó esa
+  línea, así que su huella de hoy no es la anclada. Cada archivo diario lo
+  explica en una NOTA, con las dos huellas.
+
+- 17 señales se anclaron tarde. Se publicaron entre el 27 de agosto y el 29 de
+  septiembre de 2026, pero el generador solo ancla las señales cuya entrada
+  está marcada como definitiva, y estas no lo estaban:
+  · 16 se aprobaron por Telegram, y create-signal las publicaba sin esa marca
+    (corregido en su versión LIGA698).
+  · 1, 6f07d3aa-1dba-4b07-bbac-e5c94ce31803, no tiene causa identificada.
+  Hasta el 30 de septiembre no se decía en ningún sitio. Desde entonces, los
+  archivos del 29 y del 30 de septiembre las listaban por id. Se anclaron
+  después:
+  · 16 en integridad/2026-10-01.txt, publicado el 2 de octubre de 2026;
+  · 1 en integridad/2026-10-02.txt, publicado el 3 de octubre de 2026.
+  De ellas, este registro demuestra que no han cambiado desde esas fechas, no
+  desde que se publicaron.
+
+- 15 se publicaron en diferido. De cada una se ancló su compromiso, la huella,
+  el día en que se publicó (integridad/compromisos/). Las 15 se revelaron:
+  · 1 tiene su payload en el archivo de su día;
+  · 14 solo tenían el payload en la lectura pública de FARO, que se apaga el 7
+    de enero de 2027, y por eso van en el anexo B de esta nota.
+  El sha256 de cada payload del anexo B es la huella que su compromiso ancló
+  entonces. Lleva un nonce aleatorio, así que esa huella no se puede adivinar
+  probando: publicar el payload ahora no debilita la fecha del compromiso.
+
+
+3 · LAS 9 «SIN RESOLVER POR CIERRE DE FARO»
+
+El 28 de diciembre de 2026 había 9 señales reales abiertas. FARO dejó de medir
+el precio antes de que tocaran su objetivo o su stop, así que se cerraron sin
+resultado:
+
+  feeb9de0-1a54-4c22-8c29-61f42be484af  claudia              AMZN
+  47b2224a-e0ca-40a8-8edc-369bd44b7cc4  claudia              MCD
+  f4e14014-9e76-4175-9435-98ea456b7cbc  dleyton06            XAUUSD
+  f3ec0108-9bc8-41cc-a699-1c99933959a6  funded_francisco-a1  GBPJPY
+  3680289b-6b26-4395-b792-c5060de7b71e  investx              LHX
+  7119e4d9-4716-4a69-ab1f-110bb5f4f343  investx              TSLA
+  61221334-69b5-45ac-8af6-9ece5193c0be  investx              MCD
+  2001d288-581c-4e04-8a36-be5b04751f68  josesanz2312         CHFJPY
+  4937c1ed-feba-4a2c-b359-b31524523dc7  josesanz2312         GOOGL
+
+Qué significa:
+- No cuentan como ganadas ni como perdidas, y no tienen R ni precio de cierre.
+- No entran en ninguna cifra: ni en el acierto, ni en la R, ni en el ranking.
+  No se ha inventado ningún resultado.
+- Su huella no cambia, porque lo sellado no incluye el estado. Las 9 constan
+  en este registro.
+
+
+4 · LAS 7 SEÑALES QUE NO CONSTAN EN ESTE REGISTRO
+
+Las publicó en junio de 2026 investx, la cuenta del fundador de FARO, antes de
+que empezara este registro, que incorporó todo lo anterior el 13 de agosto de
+2026:
+
+  1944f221-a276-4ff0-9ec7-aa06b76516a0  10-jun  QCOM  objetivo   15-jun
+  4d836e4b-2bd9-47c5-a9b0-377fd85c181b  11-jun  UBER  por plazo  8-dic
+  ac654d1f-8f35-4244-b844-d7d060ed520b  11-jun  MSFT  stop       17-jun
+  9967a87d-a425-4259-8c41-cca35dc5ed23  18-jun  IBM   objetivo   6-jul
+  c19d65c5-1b68-414a-99c7-eb009d86369f  18-jun  NFLX  por plazo  15-dic
+  db5926a2-cf5a-4f29-8dce-8b2a1d8b2d7d  18-jun  ACN   stop       18-jun
+  defed918-2cb6-4c8c-89e8-a6c689ee8d8e  18-jun  CRM   objetivo   29-jul
+
+(Las fechas son de 2026: la de la señal y la de su cierre.)
+
+Por qué no se anclaron. No tienen guardada la fecha de publicación, y el
+generador ancla cada señal por su día de publicación: sin fecha, la saltaba.
+Lo hizo también el 13 de agosto, cuando todo lo anterior entró en bloque, y
+no lo dijo en ninguna NOTA. Lo vimos al preparar los historiales de cierre,
+en diciembre de 2026.
+
+Qué significa. No hay ninguna prueba fechada de que sus niveles no
+cambiaran. Cinco cerraron entre junio y julio. UBER y NFLX siguieron abiertas
+hasta diciembre y cerraron por plazo.
+
+Sus siete payloads y sus huellas van al final de esta nota (anexo A), y quedan
+ancladas con ella. La nota se publica el 31 de diciembre de 2026, y su prueba
+de tiempo, notas/nota-integridad-2.txt.ots, da el bloque de Bitcoin que lo
+confirma. Eso demuestra que eran así entonces, no que lo fueran antes.
+
+
+5 · CÓMO COMPROBAR UNA HUELLA SIN LA WEB DE FARO
+
+Solo hace falta este repositorio y sha256sum.
+
+1. Descarga el repositorio:
+     git clone https://github.com/teaminvestx-oss/faro-integridad
+2. Busca el id de la señal en integridad/indice.txt. Te dice su huella y el
+   archivo del día.
+3. Abre ese archivo y busca el bloque de la señal. Cópialo en un archivo
+   sello.txt, con salto de línea final:
+   · si empieza por «faro-sello-v1», desde esa línea hasta «tesis_sha256=»;
+   · si empieza por «faro-sello-v2», desde esa línea hasta «nonce=».
+   Ambas líneas van incluidas. Ejecuta:
+     sha256sum sello.txt
+   Tiene que dar la huella que hay debajo del bloque.
+4. Si en ese archivo solo hay la línea «comprometida · se revela en estado
+   terminal», la señal es diferida. Su payload está en el anexo B de esta
+   nota. Cópialo como en el paso 3, desde «faro-sello-v2» hasta «nonce=»: su
+   sha256sum tiene que ser la huella de su compromiso, en
+   integridad/compromisos/AAAA-MM/<id>.txt.
+5. Si es una de las 4 ancladas antes de tiempo, el paso 3 da la huella
+   anclada, con «entrada=» vacía. La NOTA de cualquier archivo diario posterior
+   da la entrada que tiene hoy y su huella «ahora». Rellena solo esa línea y
+   sha256sum tiene que dar esa huella.
+6. Compara los valores del bloque (activo, dirección, entrada, stop,
+   objetivos, fecha) con el historial o la captura que tengas.
+7. Para la fecha, cada archivo tiene su prueba de OpenTimestamps (.ots).
+   · Con un nodo de Bitcoin propio:
+       ots verify integridad/AAAA-MM-DD.txt.ots
+   · Sin nodo:
+       ots --no-bitcoin verify integridad/AAAA-MM-DD.txt.ots
+     Te da un número de bloque y su merkle root. Compruébalos en cualquier
+     explorador de bloques de Bitcoin.
+
+Para comprobar todos los bloques de una vez, y la cadena entre días, sigue el
+README.md de este repositorio.
+
+
+────────────────────────────────────────────────────────────────────────────
+ANEXO A · LOS PAYLOADS DE LAS 7 SEÑALES DEL APARTADO 4
+
+Cada bloque se comprueba con el paso 3 del apartado 5. Están vacíos la fecha
+de publicación, la dirección y la tesis, porque esas señales no los tienen.
+
+faro-sello-v1
+id=1944f221-a276-4ff0-9ec7-aa06b76516a0
+analista=investx
+simbolo=QCOM
+direccion=
+tipo=market
+entrada=182.0
+zona_min=
+zona_max=
+stop=164.0
+objetivo1=220.0
+objetivo2=255.0
+publicada=
+metodologia=v1
+tesis_sha256=
+huella=fc9da612828941efa1f0a9b93f122d348e4fe9f880a4a4a5d5d57ecd88d4ff9b
+
+faro-sello-v1
+id=4d836e4b-2bd9-47c5-a9b0-377fd85c181b
+analista=investx
+simbolo=UBER
+direccion=
+tipo=market
+entrada=72.0
+zona_min=
+zona_max=
+stop=59.0
+objetivo1=86.0
+objetivo2=102.0
+publicada=
+metodologia=v1
+tesis_sha256=
+huella=e6c1d3615ff169ac8a90e06b9ac3a8b557b825d59a82b80f974a3075b66d896b
+
+faro-sello-v1
+id=ac654d1f-8f35-4244-b844-d7d060ed520b
+analista=investx
+simbolo=MSFT
+direccion=
+tipo=market
+entrada=401.0
+zona_min=
+zona_max=
+stop=378.0
+objetivo1=455.0
+objetivo2=500.0
+publicada=
+metodologia=v1
+tesis_sha256=
+huella=d6cb5fbd84ae9dd0e1ef0068a4b995dbd5f180227739ee0ec1507da09eeac1ad
+
+faro-sello-v1
+id=9967a87d-a425-4259-8c41-cca35dc5ed23
+analista=investx
+simbolo=IBM
+direccion=
+tipo=market
+entrada=258.0
+zona_min=
+zona_max=
+stop=232.0
+objetivo1=300.0
+objetivo2=325.0
+publicada=
+metodologia=v1
+tesis_sha256=
+huella=b7df3d6998113129aace29780ea1d98093245d2040e0d6aa60fb956e960cfe72
+
+faro-sello-v1
+id=c19d65c5-1b68-414a-99c7-eb009d86369f
+analista=investx
+simbolo=NFLX
+direccion=
+tipo=market
+entrada=62.0
+zona_min=
+zona_max=
+stop=50.0
+objetivo1=88.0
+objetivo2=105.0
+publicada=
+metodologia=v1
+tesis_sha256=
+huella=0bce8f5601d1c877db0cb10a58a2d6644fdce73af78f3ae98328664a9f6c8248
+
+faro-sello-v1
+id=db5926a2-cf5a-4f29-8dce-8b2a1d8b2d7d
+analista=investx
+simbolo=ACN
+direccion=
+tipo=market
+entrada=160.0
+zona_min=
+zona_max=
+stop=144.0
+objetivo1=190.0
+objetivo2=220.0
+publicada=
+metodologia=v1
+tesis_sha256=
+huella=cb0295f651ed5c8e33021baa1acd6febe4cdde76936e1baa0070bcccd210cf42
+
+faro-sello-v1
+id=defed918-2cb6-4c8c-89e8-a6c689ee8d8e
+analista=investx
+simbolo=CRM
+direccion=
+tipo=market
+entrada=159.0
+zona_min=
+zona_max=
+stop=138.0
+objetivo1=190.0
+objetivo2=220.0
+publicada=
+metodologia=v1
+tesis_sha256=
+huella=a06fe6b07c84c75118a77f96a462da0c1f4957051b3784fca938a26be4e297eb
+
+────────────────────────────────────────────────────────────────────────────
+ANEXO B · LOS PAYLOADS DE LAS 14 SEÑALES DIFERIDAS QUE SOLO TENÍAN SU COMPROMISO
+
+Cada bloque se comprueba con el paso 4 del apartado 5: su sha256sum, desde
+«faro-sello-v2» hasta «nonce=», es la huella de su compromiso.
+
+faro-sello-v2
+id=0290f616-9fe8-4d8f-bc6e-2b8878539653
+analista=investx
+simbolo=SYM
+direccion=long
+tipo=market
+entrada=39.79
+zona_min=
+zona_max=
+stop=33
+objetivo1=45
+objetivo2=52
+publicada=2026-10-16T14:14:23.224+00:00
+metodologia=v2
+tesis_sha256=4a103cb3c399f5ac7ea494beac871e1483cf23c37ae246dccd10d689e20a2986
+nonce=aa9c0c57603f5ddeaf02e770f07f13c2a20fcdad5853456ab239d565e6bdeb1a
+huella=277af6f28854c20ca153ae8a292529ef03d6c8864e731800a182aecef32eed2c
+
+faro-sello-v2
+id=2b687ea1-cdb2-4de0-83c0-73244261958a
+analista=investx
+simbolo=HD
+direccion=long
+tipo=market
+entrada=290.74
+zona_min=
+zona_max=
+stop=263
+objetivo1=347
+objetivo2=
+publicada=2026-10-11T08:07:01.523+00:00
+metodologia=v2
+tesis_sha256=75cca7094e16163542dc9f72db4aadfd7e614d1667b7092dae3dde57bd5d34b3
+nonce=ff6dc3008a8fa697cda6efb24d7769197bc92ca9a1a0c537f6cdad35500d95aa
+huella=1b9762578cf905afee5132c50590b40203981415651eb2728860bbc253c93c4e
+
+faro-sello-v2
+id=5ce3752a-9fad-4839-b39d-62668ecb094b
+analista=investx
+simbolo=VRT
+direccion=long
+tipo=market
+entrada=210.33
+zona_min=
+zona_max=
+stop=182
+objetivo1=270
+objetivo2=320
+publicada=2026-10-16T14:14:28.709+00:00
+metodologia=v2
+tesis_sha256=cdc94ff09d82bb8b8f7915d0ffaac214048e99b195e855e49830ea73114a9358
+nonce=6eec92705418417f90fa4ba6af08a1dbc7d2f3356f12020cb56cee37a8245cb3
+huella=b38f8eb05ab313b8cf3527a33ba9946e74ea44b7b381b4a836cb4a0787555741
+
+faro-sello-v2
+id=6203d561-13b5-402d-acf5-187e2f107d4d
+analista=investx
+simbolo=COHR
+direccion=long
+tipo=market
+entrada=237.71
+zona_min=
+zona_max=
+stop=200
+objetivo1=265
+objetivo2=318
+publicada=2026-10-16T14:14:25.212+00:00
+metodologia=v2
+tesis_sha256=1b304875c737b34bf6093de074db5fd765dae5a3751f1f9288c4ca96256e8d68
+nonce=8782eb7434c82e111f505ea2888036276eba7a5d7111b882313fd4b07a0b7563
+huella=cbcf64a7306336913325085deaf148a661e93ba7507bdfe362dca7f84d1a18fe
+
+faro-sello-v2
+id=a5572808-052d-437f-8a0b-a89568749e36
+analista=investx
+simbolo=HOOD
+direccion=long
+tipo=market
+entrada=99.61
+zona_min=
+zona_max=
+stop=86
+objetivo1=132
+objetivo2=150
+publicada=2026-10-19T13:50:43.208+00:00
+metodologia=v2
+tesis_sha256=290f33734ef9165c21c83bcfc987ab9c1fc26630a01ca001dff3e6284c914e11
+nonce=9c5700f8b95d8faac01c0a46e1abd48969c6e36fec8cfb1f9d4f1c2976e87a72
+huella=ad615a002e161822fc5b10add0fdf4f25cd2bb55f3fce8359ffcb70de5b7a6e9
+
+faro-sello-v2
+id=b2d34f92-cd42-4ed7-813a-a509681c3402
+analista=investx
+simbolo=NBIS
+direccion=long
+tipo=market
+entrada=176.86
+zona_min=
+zona_max=
+stop=142
+objetivo1=250
+objetivo2=300
+publicada=2026-10-16T14:14:30.447+00:00
+metodologia=v2
+tesis_sha256=55c9ef91b203c2ca16e7d4d807052faeed16cf733927556a1b3a4475ec9751a5
+nonce=31c64bf177d980a8f7c931c3ede8b0703db934fdc15e7cac0614b8358358c7dd
+huella=6faf0abde0fadb7e6d97c216def4458fffe6e9dfbd0d96f20590ac2ac6c54867
+
+faro-sello-v2
+id=165c0da9-c977-4655-bfc7-a4f4268f4deb
+analista=investx
+simbolo=HIMS
+direccion=long
+tipo=market
+entrada=23.99
+zona_min=
+zona_max=
+stop=12.8
+objetivo1=44
+objetivo2=60
+publicada=2026-11-09T14:49:41.556+00:00
+metodologia=v2
+tesis_sha256=617ddaa28b5610709c978baa528f9367ea6e3fc411e3dea303535a1ae0536027
+nonce=0d1b93f65be6ddb8e99f828748c91746d9ab7f8f38973ba0b85b85b3f785c8d5
+huella=8ab245f4707a84fe1eb2daf2a703cd728d9050481fa7788c842a177fbfb91224
+
+faro-sello-v2
+id=235fb779-d904-4bf6-8763-5c1a80f321ce
+analista=investx
+simbolo=ONTO
+direccion=long
+tipo=market
+entrada=188.2
+zona_min=
+zona_max=
+stop=146
+objetivo1=215
+objetivo2=258
+publicada=2026-11-09T14:49:39.755+00:00
+metodologia=v2
+tesis_sha256=e0585f8ba2980f5d64586a8467ae07a4f6d16bfa543367bd8905deb41754285b
+nonce=b86eb62b6383eb5405a2202f09f7d6318432ebad1d1bdd179d6ccd9fed393f08
+huella=3bceb138275b9f5641e1d69b868bbacc7c914ad5aafc33aa554fd5e47069083d
+
+faro-sello-v2
+id=34890de1-9903-410a-911d-4f292024a21c
+analista=investx
+simbolo=AXON
+direccion=long
+tipo=market
+entrada=331.93
+zona_min=
+zona_max=
+stop=299
+objetivo1=368
+objetivo2=445
+publicada=2026-11-06T14:30:35.604+00:00
+metodologia=v2
+tesis_sha256=c917d433e5905cf32108ef6c571f53c5ec6ef563df3a68c3e026c5b52ea66aaf
+nonce=ae6bc7f986c5193b2f08feabe8befc865bc9a37a09bf32721b6c85ace046d946
+huella=52e6ae1e3001ab33a023fbb903142cebed3028d25beca22014198edd14656a04
+
+faro-sello-v2
+id=35e9bb5c-b7c3-4709-a084-a9cc746712ab
+analista=investx
+simbolo=AMD
+direccion=long
+tipo=market
+entrada=476.57
+zona_min=
+zona_max=
+stop=390
+objetivo1=520
+objetivo2=560
+publicada=2026-11-03T14:32:02.419+00:00
+metodologia=v2
+tesis_sha256=a62d1a96ab5c9a5b243e4be878d74c188bc0d9f3152d598264965f35783150a9
+nonce=09fce11549a25d9dc037e5e8d7a4ec1555e940b6a8062c78200faff0bc14a4d8
+huella=09cd98947c08125534f1b5cc899a056c68bfe9c00016e7f3d52c8168b3c74f92
+
+faro-sello-v2
+id=de00aa22-cc61-4e30-9165-31a16135821b
+analista=investx
+simbolo=INTC
+direccion=long
+tipo=market
+entrada=61.62
+zona_min=
+zona_max=
+stop=50
+objetivo1=80
+objetivo2=95.5
+publicada=2026-11-03T14:32:04.802+00:00
+metodologia=v2
+tesis_sha256=f2dc7932e79f3a78a1c5d5f69940c99cecf3de95ff17f1006d2328ff17d49b97
+nonce=98da0cfdc5da01a337ce0228ff742efb1c0f4968dae525add18cfbf32682c783
+huella=a83c396daee295ca4579030aa27e0d29081128dc2edc17f9d946bc1c8df454ad
+
+faro-sello-v2
+id=3b8fe29a-500e-4f45-bd54-301b46eb10c0
+analista=investx
+simbolo=RKLB
+direccion=long
+tipo=market
+entrada=57.055
+zona_min=
+zona_max=
+stop=43
+objetivo1=61
+objetivo2=77
+publicada=2026-12-01T14:45:51.225+00:00
+metodologia=v2
+tesis_sha256=7816b729a2edb19e04caeea169a0cc2941113eddc0733c1c8f662d84aedf94e5
+nonce=173f51684846d903e463dafe6caa99bb8175c49138b88b90267943eb67f3b029
+huella=a2b83cde45d29627a99ea6b4d7caa3306bc8db50633d96155990121b269ca3eb
+
+faro-sello-v2
+id=e189d08c-f9c9-44bd-811b-4abb7634cfeb
+analista=investx
+simbolo=MSFT
+direccion=long
+tipo=market
+entrada=456.52
+zona_min=
+zona_max=
+stop=426
+objetivo1=525
+objetivo2=575
+publicada=2026-12-09T19:06:54.09+00:00
+metodologia=v2
+tesis_sha256=c5221e3c070bfb260117c107ee99b6d4ff6e340077d745b5cb7d2c7ae688737a
+nonce=776f8e6f26bd71a271c9a029171db6f8831077d709ae2fcd31c7b69be324dae7
+huella=069322c56eeb1d4c837444e769b34355ecfa2081be9aa101d0a4d58c16db0d29
+
+faro-sello-v2
+id=e37a9a6c-a221-414d-97aa-2c8fbe11c0df
+analista=investx
+simbolo=MSFT
+direccion=long
+tipo=market
+entrada=457.615
+zona_min=
+zona_max=
+stop=426
+objetivo1=525
+objetivo2=575
+publicada=2026-12-04T14:31:10.082+00:00
+metodologia=v2
+tesis_sha256=c5221e3c070bfb260117c107ee99b6d4ff6e340077d745b5cb7d2c7ae688737a
+nonce=4201a96c7d2648d81779ccb271d2c648617433ffbf9cd03ca8e5baeb7aa14ca2
+huella=2ea62c0f9e77d53e7dadbd340a7ab5f01fe0890b3bc9ed8ad2acca97e96a5473
+

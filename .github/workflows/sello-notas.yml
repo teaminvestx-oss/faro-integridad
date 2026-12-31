@@ -1,0 +1,63 @@
+# FARO · Prueba de tiempo de las notas (añadido al cierre, 31-dic-2026).
+#
+# La pasada diaria (en el repositorio de FARO) solo sella los archivos diarios de integridad/. Las notas
+# no tenían prueba de tiempo: la n.º 1 nunca la tuvo y no se le pone ahora. Este workflow sella las que
+# están en NOTAS_A_SELLAR, y cada día completa las pendientes hasta que Bitcoin las confirma.
+# Una prueba dice «este archivo existía en este bloque», nada sobre fechas anteriores.
+name: Prueba de tiempo de las notas
+on:
+  push:
+    paths: ['notas/*.txt']
+  schedule:
+    - cron: '40 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sello-notas
+  cancel-in-progress: false
+env:
+  NOTAS_A_SELLAR: notas/nota-integridad-2.txt
+jobs:
+  sellar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar el cliente de OpenTimestamps
+        run: pip3 install --quiet opentimestamps-client==0.7.2
+      - name: Sellar las nuevas y completar las pendientes
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          for f in $NOTAS_A_SELLAR; do
+            test -f "$f" || { echo "::error::no existe $f"; exit 1; }
+            if [ ! -f "$f.ots" ]; then
+              timeout 120 ots stamp "$f" && echo "sellada $f (pendiente hasta que Bitcoin confirme)" \
+                || echo "::warning::no se pudo sellar $f; se reintenta mañana"
+            fi
+          done
+          for p in notas/*.ots; do
+            [ -f "$p" ] || continue
+            # La prueba tiene que ser DE SU archivo: ots info lee el .ots, no el archivo.
+            PRUEBA=$(timeout 120 ots info "$p" | sed -n 's/^File sha256 hash: \([0-9a-f]\{64\}\)$/\1/p' | head -1)
+            [ "$PRUEBA" = "$(sha256sum < "${p%.ots}" | cut -c1-64)" ] || { echo "::error::$p no es la prueba de ${p%.ots}"; exit 1; }
+            if timeout 120 ots info "$p" | grep -q BitcoinBlockHeaderAttestation; then
+              echo "completa: $p"
+            else
+              timeout 120 ots upgrade "$p" || true
+              rm -f "$p.bak"
+              if timeout 120 ots info "$p" | grep -q BitcoinBlockHeaderAttestation; then echo "completada hoy: $p"; else echo "pendiente: $p"; fi
+            fi
+          done
+      - name: Publicar
+        run: |
+          rm -f notas/*.ots.bak
+          git add notas/*.ots 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nada que publicar"; exit 0; fi
+          git config user.name  "FARO · integridad"
+          git config user.email "noreply@getfaro.org"
+          git commit -m "notas/ · prueba de tiempo $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4 5; do
+            git push && exit 0
+            sleep $((2**i)); git pull --rebase || { git rebase --abort; echo "::error::choca con lo publicado"; exit 1; }
+          done
+          echo "::error::no se pudo publicar tras cinco intentos"; exit 1
