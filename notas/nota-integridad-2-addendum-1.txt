@@ -1,0 +1,45 @@
+FARO · Nota de integridad n.º 2 · Addendum 1 · El cierre se adelanta
+31 de diciembre de 2026
+
+Este addendum no edita la nota n.º 2 (notas/nota-integridad-2.txt): esa nota
+sigue exactamente como se publicó, y su prueba de tiempo sigue valiendo. Va en
+un archivo aparte precisamente para no invalidarla. Este addendum tampoco se
+edita; si hubiera que añadir algo más, irá en otro.
+
+────────────────────────────────────────────────────────────────────────────
+
+1 · LO QUE CAMBIA
+
+El 31 de diciembre de 2026, FARO adelantó su cierre. FARO cierra el sábado
+2 de enero de 2027 a las 20:00, hora de España (19:00 UTC), y no el 7 de enero
+de 2027 como dice la nota n.º 2.
+
+Por eso, donde la nota n.º 2 dice:
+
+- «FARO cierra el 7 de enero de 2027» (apartado 1): cierra el 2 de enero de
+  2027 a las 20:00, hora de España.
+- «Los historiales se pueden consultar en getfaro.org hasta el 6 de enero de
+  2027 incluido» (apartado 1): se pueden consultar hasta el 2 de enero de 2027
+  a las 20:00, hora de España.
+- «la lectura pública de FARO, que se apaga el 7 de enero de 2027»
+  (apartado 2): deja de estar disponible a partir del cierre del 2 de enero de
+  2027. El anexo B de la nota n.º 2 no cambia: los payloads siguen en él, y
+  basta con él para comprobar esas señales.
+
+Si eres analista y quieres una copia de tu historial, escribe a
+hola@getfaro.org, también después del cierre.
+
+
+2 · LO QUE NO CAMBIA
+
+Todo lo demás de la nota n.º 2: sus cifras, sus anexos y lo que explica de
+cada grupo de señales. Desde el 28 de diciembre de 2026 FARO no admite
+señales nuevas, así que adelantar el cierre no añade, cambia ni quita ninguna
+señal ni ningún dato de este registro.
+
+
+3 · CÓMO SE COMPRUEBA ESTE ADDENDUM
+
+Su prueba de tiempo es notas/nota-integridad-2-addendum-1.txt.ots: da el
+bloque de Bitcoin que confirma que este archivo existía entonces. Demuestra
+que era así ese día, no que lo fuera antes.
