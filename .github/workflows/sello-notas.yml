@@ -35,7 +35,9 @@ jobs:
                 || echo "::warning::no se pudo sellar $f; se reintenta mañana"
             fi
           done
-          for p in notas/*.ots; do
+          # 2-ene-2027 · tras el cierre, también completa las del registro diario: integridad.yml (en Faro) deja
+          # de correr cuando se borra la base, y la última prueba del día tiene que confirmarse igual.
+          for p in notas/*.ots integridad/*.ots; do
             [ -f "$p" ] || continue
             # La prueba tiene que ser DE SU archivo: ots info lee el .ots, no el archivo.
             PRUEBA=$(timeout 120 ots info "$p" | sed -n 's/^File sha256 hash: \([0-9a-f]\{64\}\)$/\1/p' | head -1)
@@ -50,8 +52,8 @@ jobs:
           done
       - name: Publicar
         run: |
-          rm -f notas/*.ots.bak
-          git add notas/*.ots 2>/dev/null || true
+          rm -f notas/*.ots.bak integridad/*.ots.bak
+          git add notas/*.ots integridad/*.ots 2>/dev/null || true
           if git diff --cached --quiet; then echo "nada que publicar"; exit 0; fi
           git config user.name  "FARO · integridad"
           git config user.email "noreply@getfaro.org"
