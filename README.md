@@ -18,11 +18,8 @@ Puedes comprobarlo tú, con `sha256sum` y sin pedirnos nada. (De una señal en p
 diferida, en cuanto se revela: mientras vive, sus datos no son públicos. Ver «Señales en
 publicación diferida».)
 
-- **La web**: getfaro.org ⛔ desde el cierre
-- **Cómo verificar**: getfaro.org/verificar ⛔ desde el cierre. Lo que hace falta está en este README.
-- **Las reglas con las que se calculaba todo**: getfaro.org/metodologia ⛔ desde el cierre
-- **Contacto**: teaminvestx@gmail.com. Mientras el dominio siga activo, también hola@getfaro.org;
-  getfaro.org no se renueva, así que cuando caduque esa dirección dejará de funcionar.
+- **Cómo verificar**: lo que hace falta está en este README.
+- **Contacto**: teaminvestx@gmail.com
 
 ---
 
