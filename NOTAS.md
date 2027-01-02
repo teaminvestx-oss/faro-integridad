@@ -13,6 +13,17 @@ recalcula**: si algo salió mal, se cuenta, y el dato se queda donde está.
 
 ---
 
+## Nota de integridad n.º 2 · Addendum 2 · La hora del cierre
+
+**2 de enero de 2027** · texto completo en [`notas/nota-integridad-2-addendum-2.txt`](notas/nota-integridad-2-addendum-2.txt)
+
+El cierre se anunció para las 20:00 del 2 de enero de 2027, hora de España, y la página de cierre quedó visible en getfaro.org hacia las 17:12. Nada más cambia: desde el 28 de diciembre de 2026 no entraba ninguna señal nueva. Es el último addendum.
+
+- sha256 del texto: `85e46324c8487d1972a937541eaa321de907165b0efd00fa7ba13982ca50f0fb`
+- prueba de tiempo: [`notas/nota-integridad-2-addendum-2.txt.ots`](notas/nota-integridad-2-addendum-2.txt.ots)
+
+---
+
 ## Nota de integridad n.º 2 · Addendum 1 · El cierre se adelanta
 
 **31 de diciembre de 2026** · texto completo en [`notas/nota-integridad-2-addendum-1.txt`](notas/nota-integridad-2-addendum-1.txt)

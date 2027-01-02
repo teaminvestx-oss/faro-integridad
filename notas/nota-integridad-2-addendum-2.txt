@@ -1,0 +1,16 @@
+FARO · Nota de integridad n.º 2 · Addendum 2 · La hora del cierre
+2 de enero de 2027
+
+Este addendum no edita la nota n.º 2 ni su addendum 1, que siguen como se
+publicaron y con sus pruebas de tiempo. Es el último.
+
+El addendum 1 anunció el cierre para el sábado 2 de enero de 2027 a las 20:00,
+hora de España. La página de cierre quedó visible en getfaro.org ese mismo
+día hacia las 17:12, hora de España: los historiales dejaron de poder
+consultarse unas tres horas antes de lo anunciado.
+
+Nada más cambia. Desde el 28 de diciembre de 2026 FARO no admitía señales
+nuevas, así que esas horas no afectan a ninguna señal ni a ningún dato de
+este registro.
+
+Su prueba de tiempo es notas/nota-integridad-2-addendum-2.txt.ots.

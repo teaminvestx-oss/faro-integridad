@@ -17,7 +17,7 @@ concurrency:
   group: sello-notas
   cancel-in-progress: false
 env:
-  NOTAS_A_SELLAR: notas/nota-integridad-2.txt notas/nota-integridad-2-addendum-1.txt
+  NOTAS_A_SELLAR: notas/nota-integridad-2.txt notas/nota-integridad-2-addendum-1.txt notas/nota-integridad-2-addendum-2.txt
 jobs:
   sellar:
     runs-on: ubuntu-latest
